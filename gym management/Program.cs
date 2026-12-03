@@ -1,3 +1,13 @@
+using Microsoft.EntityFrameworkCore;
+using System.Drawing;
+using System.Reflection;
+using gym_management.Entities;
+using gym_management.contexts;
+using gym_management.Repositories.interfaces;
+using gym_management.Repositories.classes;
+using gym_management.services.Interfaces;
+
+
 namespace gym_management
 {
     public class Program
@@ -31,6 +41,14 @@ namespace gym_management
                 .WithStaticAssets();
 
             app.Run();
+
+
+            builder.Services.AddDbContext<GymDbContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+
+            builder.Services.AddScoped<Iplanrepository, planrepository>();
+
         }
     }
 }
